@@ -3,222 +3,507 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ayan's Research</title>
+    <title>Research – Muntasir Ayan</title>
+    <meta name="description" content="Research publications and interests of Md Muntasir Jahid Ayan – AI, Machine Learning, Explainable AI, Cybersecurity, and LLMs.">
 
-    <link
-      href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900"
-      rel="stylesheet"
-    />
-
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet" />
     <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css" />
     <link rel="stylesheet" href="css/animate.css" />
-
     <link rel="stylesheet" href="css/owl.carousel.min.css" />
     <link rel="stylesheet" href="css/owl.theme.default.min.css" />
     <link rel="stylesheet" href="css/magnific-popup.css" />
-
     <link rel="stylesheet" href="css/aos.css" />
-
     <link rel="stylesheet" href="css/ionicons.min.css" />
-
     <link rel="stylesheet" href="css/flaticon.css" />
     <link rel="stylesheet" href="css/icomoon.css" />
     <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      /* ===== RESEARCH INTEREST CARDS ===== */
+      .interest-card {
+        background: #1e1e1e;
+        border-top: 4px solid #ffbd39;
+        border-radius: 6px;
+        padding: 24px 20px;
+        margin-bottom: 24px;
+        height: 100%;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .interest-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(255,189,57,0.18);
+      }
+      .interest-card .icon-wrap {
+        font-size: 32px;
+        color: #ffbd39;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .interest-card h4 {
+        font-size: 17px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .interest-card p {
+        font-size: 13.5px;
+        color: #aaa;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      /* ===== PUBLICATION CARDS ===== */
+      .pub-card {
+        background: #1a1a1a;
+        border-left: 5px solid #ffbd39;
+        border-radius: 4px;
+        padding: 22px 24px;
+        margin-bottom: 24px;
+        transition: border-color 0.2s ease;
+        position: relative;
+      }
+      .pub-card:hover { border-left-color: #fff; }
+
+      .pub-card .pub-badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .pub-badge.published { background: #28a745; color: #fff; }
+      .pub-badge.under-review { background: #ffc107; color: #000; }
+
+      .pub-card .pub-venue {
+        font-size: 12px;
+        font-weight: 600;
+        color: #ffbd39;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+      }
+      .pub-card h4 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #f0f0f0;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+      .pub-card .pub-authors {
+        font-size: 13px;
+        color: #bbb;
+        margin-bottom: 10px;
+        line-height: 1.5;
+      }
+      .pub-card .pub-authors strong { color: #ffbd39; }
+      .pub-card .pub-links a {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        background: #333;
+        border: 1px solid #555;
+        padding: 4px 12px;
+        border-radius: 4px;
+        margin-right: 8px;
+        margin-top: 4px;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .pub-card .pub-links a:hover { background: #ffbd39; color: #000; border-color: #ffbd39; }
+
+      /* ===== SECTION STYLES ===== */
+      .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffbd39;
+        margin-bottom: 4px;
+      }
+      .pub-year-group {
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+        border-bottom: 2px solid #ffbd39;
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+        margin-top: 10px;
+      }
+
+      /* ===== REFEREES ===== */
+      .ref-card {
+        background: #1e1e1e;
+        border-radius: 6px;
+        padding: 24px;
+        margin-bottom: 20px;
+        border: 1px solid #333;
+      }
+      .ref-card h4 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+      .ref-card .ref-title { font-size: 13px; color: #ffbd39; margin-bottom: 4px; }
+      .ref-card p { font-size: 13px; color: #aaa; margin: 2px 0; }
+      .ref-card a { color: #ffbd39; }
+
+      /* ===== STAT BOX ===== */
+      .stat-box {
+        text-align: center;
+        padding: 30px 10px;
+        background: #1e1e1e;
+        border-radius: 6px;
+        margin-bottom: 20px;
+      }
+      .stat-box .stat-num { font-size: 48px; font-weight: 800; color: #ffbd39; line-height: 1; }
+      .stat-box .stat-label { font-size: 14px; color: #aaa; margin-top: 6px; }
+    </style>
   </head>
+
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-    <nav
-      class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target"
-      id="ftco-navbar"
-    >
+
+    <!-- ===== NAV ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
       <div class="container">
         <a class="navbar-brand" href="index.html">Muntasir Ayan</a>
-        <button
-          class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle"
-          type="button"
-          data-toggle="collapse"
-          data-target="#ftco-nav"
-          aria-controls="ftco-nav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
+        <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button"
+          data-toggle="collapse" data-target="#ftco-nav"
+          aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="oi oi-menu"></span> Menu
         </button>
-
         <div class="collapse navbar-collapse" id="ftco-nav">
           <ul class="navbar-nav nav ml-auto">
-            <li class="nav-item">
-              <a href="index.html" class="nav-link"><span>Home</span></a>
-            </li>
-            <li class="nav-item">
-              <a href="index.html" class="nav-link"><span>About</span></a>
-            </li>
-            <li class="nav-item">
-              <a href="index.html" class="nav-link"><span>Resume</span></a>
-            </li>
-            <li class="nav-item">
-              <a href="index.html" class="nav-link"
-                ><span>Projects</span></a
-              >
-            </li>
-            <li class="nav-item">
-              <a href="research.html" class="nav-link"><span>Research</span></a>
-            </li>
-            <li class="nav-item">
-              <a href="#contact-section" class="nav-link"
-                ><span>Contact</span></a
-              >
-            </li>
+            <li class="nav-item"><a href="index.html"             class="nav-link"><span>Home</span></a></li>
+            <li class="nav-item"><a href="index.html#about-section"   class="nav-link"><span>About</span></a></li>
+            <li class="nav-item"><a href="index.html#resume-section"  class="nav-link"><span>Resume</span></a></li>
+            <li class="nav-item"><a href="index.html#project-section" class="nav-link"><span>Projects</span></a></li>
+            <li class="nav-item"><a href="research.html"          class="nav-link"><span>Research</span></a></li>
+            <li class="nav-item"><a href="index.html#contact-section" class="nav-link"><span>Contact</span></a></li>
           </ul>
         </div>
       </div>
     </nav>
 
-
-    <section class="ftco-section" id="project-section">
-        <div class="container">
-          <div class="row justify-content-center mb-5 pb-5">
-            <div class="col-md-7 heading-section text-center ftco-animate">
-              <h1 class="big big-2">Research</h1>
-              <h2 class="mb-4">Research</h2>
-              
+    <!-- ===== HERO ===== -->
+    <section class="ftco-section ftco-no-pb" style="padding-top: 6rem; padding-bottom: 2rem;">
+      <div class="container">
+        <div class="row justify-content-center text-center ftco-animate">
+          <div class="col-md-10">
+            <h1 class="big big-2">Research</h1>
+            <h2 class="mb-3">Research Work</h2>
+            <p class="mb-0" style="max-width:700px; margin: 0 auto; color:#ccc; font-size:15px;">
+              My research focuses on developing trustworthy and intelligent AI systems by combining advances in Machine Learning, Large Language Models (LLMs), Multimodal AI, and Software Engineering.
+            </p>
+            <br>
+            <div class="d-flex justify-content-center flex-wrap" style="gap:10px; margin-top:10px;">
+              <a href="Muntasir_CV.pdf" class="btn btn-primary py-2 px-4" download>Download CV</a>
+              <a href="https://www.linkedin.com/in/muntasir-ayan/" target="_blank" rel="noopener" class="btn btn-white py-2 px-4">LinkedIn</a>
             </div>
           </div>
-         
-      <br>
-          <!-- added justify-content-center to center align the last two projects -->
-          <!-- <div class="row d-flex justify-content-center">  
-              <div class="col-md-4 d-flex ftco-animate">
-                  <div class="blog-entry justify-content-end">
-                  <a href="https://github.com/rishabhnmishra/sales_forecasting/tree/main" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');">
-                  </a>
-                  <div class="text mt-3 float-right d-block">
-    
-                    <h3 class="heading"><a href="https://github.com/rishabhnmishra/sales_forecasting/tree/main">Sales Forecast- Time Series Forecasting</a></h3>
-                    <p>Used multiple machine learning models to forecast sales (retail store) and performed time series analysis.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4 d-flex ftco-animate">
-                  <div class="blog-entry justify-content-end">
-                  <a href="https://github.com/rishabhnmishra/customer_segmentation/blob/main/Customer_Segmentation-final.ipynb" class="block-20 zoom-effect" style="background-image: url('images/proj_5.jpg');">
-                  </a>
-                  <div class="text mt-3 float-right d-block">
-    
-                    <h3 class="heading"><a href="https://github.com/rishabhnmishra/customer_segmentation/blob/main/Customer_Segmentation-final.ipynb">Customer Segmentation using clustering model</a></h3>
-                    <p>Developed a ML model to give various recommendations of financial products &amp; services on target customer groups.</p>
-                  </div>
-                </div>
-              </div>
-           </div> -->
         </div>
-      </section>
+      </div>
+    </section>
 
-
-
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-        <div class="container">
-            <div class="row justify-content-center mb-5 pb-3">
-            <div class="col-md-7 heading-section text-center ftco-animate">
-              <h1 class="big big-2">Contact</h1>
-              <h2 class="mb-4">Contact Me</h2>
-              <p>Below are the details to reach out to me!</p>
+    <!-- ===== STATS ===== -->
+    <section class="ftco-section ftco-no-pt ftco-no-pb" style="padding: 2rem 0 3rem;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-6 col-md-3">
+            <div class="stat-box ftco-animate">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Published Papers</div>
             </div>
           </div>
-  
-          <div class="row d-flex contact-info mb-5">
-            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-                <div class="align-self-stretch box p-4 text-center">
-                    <div class="icon d-flex align-items-center justify-content-center">
-                        <span class="icon-map-signs"></span>
-                    </div>
-                    <h3 class="mb-4">Address</h3>
-                  <p>Dhaka, Bangladesh</p>
-                </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box ftco-animate">
+              <div class="stat-num">1</div>
+              <div class="stat-label">Under Review</div>
             </div>
-            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-                <div class="align-self-stretch box p-4 text-center">
-                    <div class="icon d-flex align-items-center justify-content-center">
-                        <span class="icon-phone2"></span>
-                    </div>
-                    <h3 class="mb-4">Contact Number</h3>
-                  <p><a href="tel://+8801786768337">+88 01786768337 </a></p>
-                </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box ftco-animate">
+              <div class="stat-num">2</div>
+              <div class="stat-label">IEEE Conferences</div>
             </div>
-            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-                <div class="align-self-stretch box p-4 text-center">
-                    <div class="icon d-flex align-items-center justify-content-center">
-                        <span class="icon-paper-plane"></span>
-                    </div>
-                    <h3 class="mb-4">Email Address</h3>
-                  <p><a href="mailto:mjayan439@gmail.com">mjayan439@gmail.com</a></p>
-                </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box ftco-animate">
+              <div class="stat-num">5+</div>
+              <div class="stat-label">Research Areas</div>
             </div>
-            <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-                <div class="align-self-stretch box p-4 text-center">
-                    <div class="icon d-flex align-items-center justify-content-center">
-                        <span class="icon-globe"></span>
-                    </div>
-                    <h3 class="mb-4">Download Resume</h3>
-                  <p><a href="https://drive.google.com/file/d/1tWSpUoS0isdEEg-UkSKFxYYOJJMvuu87/view?usp=sharing">Resume</a></p>
-                </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESEARCH INTERESTS ===== -->
+    <section class="ftco-section ftco-no-pb" id="interests-section">
+      <div class="container">
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-10 ftco-animate text-center">
+            <p class="section-label">Overview</p>
+            <h2 class="mb-3">Research Interests</h2>
+            <p style="color:#ccc; max-width:750px; margin:0 auto; font-size:14px;">
+              My long-term goal is to leverage AI to address global challenges in cybersecurity, healthcare, renewable energy, and sustainable development through scalable and human-centered intelligent systems.
+            </p>
+          </div>
+        </div>
+
+        <div class="row ftco-animate">
+
+          <div class="col-md-4 d-flex">
+            <div class="interest-card">
+              <span class="icon-wrap ion-ios-lock"></span>
+              <h4>AI for Cybersecurity</h4>
+              <p>Developing deep learning and explainable AI models for network intrusion detection, threat classification, and intelligent security systems that are both accurate and interpretable.</p>
             </div>
-  
-            <div class="container">
-              <!-- <br>
-              <br> -->
-              <!-- <div class="row justify-content-center">
-                  <div class="col-md-7 ftco-animate text-center">
-                      <h2>Have a<span> Question?  </span> <a href="https://forms.gle/uLaTShUKXraAvHJ77" class="btn btn-primary py-3 px-5">Click Here</a> </h2>
-                  </div>
-              </div> -->
-                  <!-- <br> -->
-                      <ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-                        <li class="ftco-animate normal-txt">Find me on  </li>
-                        <!-- <li class="ftco-animate"><a href="https://www.youtube.com/@RishabhMishraOfficial"><span class="icon-youtube"></span></a></li> -->
-                        <li class="ftco-animate"><a href="https://www.linkedin.com/in/muntasir-ayan/"><span class="icon-linkedin"></span></a></li>  
-                        <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-                        <li class="ftco-animate"><a href="https://www.facebook.com/profile.php?id=100009253955862"><span class="icon-facebook"></span></a></li>
-                        <li class="ftco-animate"><a href="https://www.instagram.com/ayan_muntasir/"><span class="icon-instagram"></span></a></li>
-                      </ul>
-                  <br>
-             </div>
-     </div>
-   </section>
-  
-  
-   
-      
-      <footer class="ftco-footer ftco-section">
-          <div class="container">
-            <div class="row">
-              <div class="col-md-12 text-center">
-    
-                <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-      Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart color-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-      <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
+          </div>
+
+          <div class="col-md-4 d-flex">
+            <div class="interest-card">
+              <span class="icon-wrap ion-ios-analytics"></span>
+              <h4>Explainable AI (XAI)</h4>
+              <p>Building human-centered AI frameworks that make model decisions transparent and trustworthy — critical for deployment in high-stakes domains like security and healthcare.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4 d-flex">
+            <div class="interest-card">
+              <span class="icon-wrap ion-ios-chatbubbles"></span>
+              <h4>Large Language Models (LLMs)</h4>
+              <p>Exploring the use of LLMs and foundation models for intelligent automation, multi-agent systems, and semantic understanding in real-world software applications.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4 d-flex">
+            <div class="interest-card">
+              <span class="icon-wrap ion-ios-eye"></span>
+              <h4>Multimodal AI</h4>
+              <p>Research into AI systems that combine text, image, and structured data modalities — with applications in healthcare imaging, document understanding, and decision support.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4 d-flex">
+            <div class="interest-card">
+              <span class="icon-wrap ion-leaf"></span>
+              <h4>AI for Agriculture</h4>
+              <p>Applying ML and computer vision to challenges in agricultural monitoring, crop disease detection, and yield prediction to support sustainable food systems.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4 d-flex">
+            <div class="interest-card">
+              <span class="icon-wrap ion-ios-pulse"></span>
+              <h4>AI for Healthcare</h4>
+              <p>Using deep learning for medical image analysis (e.g., ocular disease classification) and AI-assisted diagnosis to enable earlier and more reliable clinical decisions.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PUBLICATIONS ===== -->
+    <section class="ftco-section" id="publications-section">
+      <div class="container">
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-10 ftco-animate text-center">
+            <p class="section-label">Peer Reviewed</p>
+            <h2 class="mb-3">Publications</h2>
+            <p style="color:#ccc; font-size:14px;">
+              Author name in <strong style="color:#ffbd39;">bold</strong> denotes Muntasir Ayan. Full citation list follows IEEE format.
+            </p>
+          </div>
+        </div>
+
+        <!-- Published -->
+        <div class="row">
+          <div class="col-12 ftco-animate">
+            <div class="pub-year-group">✅ Published</div>
+          </div>
+        </div>
+
+        <!-- Pub 1 -->
+        <div class="row ftco-animate">
+          <div class="col-md-12">
+            <div class="pub-card">
+              <span class="pub-badge published">Published</span>
+              <div class="pub-venue">IEEE SoutheastCon · 2026</div>
+              <h4>"Human-Centered Explainable AI for Security Enhancement: A Deep Intrusion Detection Framework"</h4>
+              <p class="pub-authors">
+                <strong>M. M. J. Ayan</strong>, M. S. Rashid, T. A. Hassan, H. M. M. Jamil, M. Islam, L. Al Amin, R. K. Das, F. Akter, and F. Quader
+              </p>
+              <p style="font-size:13px;color:#888;margin-bottom:10px;">
+                Proposed a human-centered XAI framework for network intrusion detection combining deep learning with explainability techniques to make AI security decisions transparent and actionable for security analysts.
+              </p>
+              <div class="pub-links">
+                <a href="#" title="Paper link">📄 Paper</a>
+                <a href="research.html">🔍 Details</a>
               </div>
             </div>
           </div>
-        </footer>
+        </div>
 
+        <!-- Pub 2 -->
+        <div class="row ftco-animate">
+          <div class="col-md-12">
+            <div class="pub-card">
+              <span class="pub-badge published">Published</span>
+              <div class="pub-venue">ICCIT 2024 · IEEE · 27th International Conference on Computer and Information Technology</div>
+              <h4>"Evaluating Deep Learning Models for Network Intrusion Detection: A Comparative Analysis"</h4>
+              <p class="pub-authors">
+                M. Islam, <strong>M. M. J. Ayan</strong>, E. Kais, R. K. Das, and M. M. Islam
+              </p>
+              <p style="font-size:13px;color:#888;margin-bottom:10px;">
+                Systematic comparative study of deep learning architectures for network intrusion detection systems, evaluating accuracy, false-positive rates, and computational efficiency across benchmark datasets.
+              </p>
+              <div class="pub-links">
+                <a href="#" title="Paper link">📄 Paper</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-     <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+        <!-- Pub 3 -->
+        <div class="row ftco-animate">
+          <div class="col-md-12">
+            <div class="pub-card">
+              <span class="pub-badge published">Published</span>
+              <div class="pub-venue">ICCIT 2023 · IEEE · 26th International Conference on Computer and Information Technology</div>
+              <h4>"An Approach to Classify Ocular Toxoplasmosis Images Using Deep Learning Models"</h4>
+              <p class="pub-authors">
+                S. R. Ferdous, M. R. A. Rifat, <strong>M. M. J. Ayan</strong>, and R. Rahman
+              </p>
+              <p style="font-size:13px;color:#888;margin-bottom:10px;">
+                Applied convolutional deep learning models to classify ocular toxoplasmosis retinal images, demonstrating feasibility of AI-assisted ophthalmic diagnosis for resource-constrained clinical settings.
+              </p>
+              <div class="pub-links">
+                <a href="#" title="Paper link">📄 Paper</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
+        <!-- Under Review -->
+        <div class="row" style="margin-top:20px;">
+          <div class="col-12 ftco-animate">
+            <div class="pub-year-group">⏳ Under Review</div>
+          </div>
+        </div>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  
-  <script src="js/main.js"></script>
+        <!-- Pub 4 -->
+        <div class="row ftco-animate">
+          <div class="col-md-12">
+            <div class="pub-card">
+              <span class="pub-badge under-review">Under Review</span>
+              <div class="pub-venue">Journal: Artificial Intelligence in Health · Manuscript ID: AIH026340127</div>
+              <h4>"Artificial Intelligence and Machine Learning in Combating COVID-19: Lessons Learned for Future Pandemics for South Asia"</h4>
+              <p class="pub-authors">
+                L. A. Amin, U. M. Borhan, M. Islam, <strong>M. M. J. Ayan</strong>, G. M. I. Mahmud, M. B. Shahid, S. Bhowmick, R. K. Das, A. A. Bondhon, T. Uddin, A.K.M.M. Islam, and T. T. Nguyen
+              </p>
+              <p style="font-size:13px;color:#888;margin-bottom:10px;">
+                Comprehensive review and analysis of AI/ML applications deployed to combat COVID-19 in South Asia, distilling lessons and frameworks for AI readiness in future pandemic preparedness for the region.
+              </p>
+              <div class="pub-links">
+                <span style="font-size:12px;color:#888;">Submitted — Awaiting Review Decision</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== REFERENCES ===== -->
+    <section class="ftco-section ftco-no-pt" id="references-section">
+      <div class="container">
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-10 ftco-animate text-center">
+            <p class="section-label">Academic</p>
+            <h2 class="mb-3">References</h2>
+          </div>
+        </div>
+
+        <div class="row justify-content-center ftco-animate">
+          <div class="col-md-5">
+            <div class="ref-card">
+              <h4>Prof. Dr. Mohammad Nurul Huda</h4>
+              <p class="ref-title">Head of the Computer Science and Engineering Department</p>
+              <p>United International University</p>
+              <p>📧 <a href="mailto:mnh@cse.uiu.ac.bd">mnh@cse.uiu.ac.bd</a></p>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="ref-card">
+              <h4>Dr. Md. Motaharul Islam</h4>
+              <p class="ref-title">Professor &amp; Director of MSCSE</p>
+              <p>United International University</p>
+              <p>📧 <a href="mailto:motaharul@cse.uiu.ac.bd">motaharul@cse.uiu.ac.bd</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT STRIP ===== -->
+    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
+      <div class="container">
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-7 heading-section text-center ftco-animate">
+            <h2 class="mb-3">Get In Touch</h2>
+            <p>Interested in collaborating? I'm open to research collaborations, graduate opportunities, and interesting project discussions.</p>
+            <a href="mailto:mjayan439@gmail.com" class="btn btn-primary py-3 px-5">Send an Email</a>
+          </div>
+        </div>
+
+        <div class="container">
+          <ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
+            <li class="ftco-animate normal-txt">Find me on &nbsp;</li>
+            <li class="ftco-animate"><a href="https://www.linkedin.com/in/muntasir-ayan/" target="_blank" rel="noopener"><span class="icon-linkedin"></span></a></li>
+            <li class="ftco-animate"><a href="https://github.com/Muntasir-Ayan" target="_blank" rel="noopener"><span class="icon-github"></span></a></li>
+            <li class="ftco-animate"><a href="https://www.facebook.com/profile.php?id=100009253955862" target="_blank" rel="noopener"><span class="icon-facebook"></span></a></li>
+            <li class="ftco-animate"><a href="https://www.instagram.com/ayan_muntasir/" target="_blank" rel="noopener"><span class="icon-instagram"></span></a></li>
+          </ul>
+          <br>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="ftco-footer ftco-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <p>
+              &copy; <script>document.write(new Date().getFullYear());</script> Md Muntasir Jahid Ayan &nbsp;|&nbsp;
+              Built with <i class="icon-heart color-danger" aria-hidden="true"></i> &nbsp;|&nbsp;
+              Template by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Loader -->
+    <div id="ftco-loader" class="show fullscreen">
+      <svg class="circular" width="48px" height="48px">
+        <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/>
+        <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/>
+      </svg>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
